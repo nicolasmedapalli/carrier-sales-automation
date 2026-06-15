@@ -4,11 +4,15 @@ import { logger } from './utils/logger.js';
 import { errorHandler } from './middleware/error.middleware.js';
 import { authMiddleware } from './middleware/auth.middleware.js';
 import { healthRoutes } from './routes/health.routes.js';
+import { tmsRoutes } from './routes/tms.routes.js';
+import { loadsRoutes } from './routes/loads.routes.js';
 
 export function buildApp() {
   const app = Fastify({ logger: logger });
   app.setErrorHandler(errorHandler);
   app.register(healthRoutes);
+  app.register(tmsRoutes);
+  app.register(loadsRoutes);
   return app;
 }
 
