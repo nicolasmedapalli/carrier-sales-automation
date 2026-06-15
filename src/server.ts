@@ -6,6 +6,7 @@ import { authMiddleware } from './middleware/auth.middleware.js';
 import { healthRoutes } from './routes/health.routes.js';
 import { tmsRoutes } from './routes/tms.routes.js';
 import { loadsRoutes } from './routes/loads.routes.js';
+import { carrierRoutes } from './routes/carrier.routes.js';
 
 export function buildApp() {
   const app = Fastify({ logger: logger });
@@ -13,6 +14,7 @@ export function buildApp() {
   app.register(healthRoutes);
   app.register(tmsRoutes);
   app.register(loadsRoutes);
+  app.register(carrierRoutes);
   return app;
 }
 
