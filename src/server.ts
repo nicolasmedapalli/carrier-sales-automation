@@ -7,6 +7,7 @@ import { healthRoutes } from './routes/health.routes.js';
 import { tmsRoutes } from './routes/tms.routes.js';
 import { loadsRoutes } from './routes/loads.routes.js';
 import { carrierRoutes } from './routes/carrier.routes.js';
+import { negotiationRoutes } from './routes/negotiation.routes.js';
 
 export function buildApp() {
   const app = Fastify({ logger: logger });
@@ -15,6 +16,7 @@ export function buildApp() {
   app.register(tmsRoutes);
   app.register(loadsRoutes);
   app.register(carrierRoutes);
+  app.register(negotiationRoutes);
   return app;
 }
 
