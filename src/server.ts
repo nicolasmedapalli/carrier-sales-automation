@@ -11,7 +11,7 @@ import { negotiationRoutes } from './routes/negotiation.routes.js';
 import { callEventsRoutes } from './routes/call-events.routes.js';
 
 export function buildApp() {
-  const app = Fastify({ logger: logger });
+  const app = Fastify({ loggerInstance: logger });
   app.setErrorHandler(errorHandler);
   app.register(healthRoutes);
   app.register(tmsRoutes);
