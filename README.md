@@ -68,6 +68,7 @@ See `.env.example` for all required configuration.
 
 ## Known Limitations
 
-- OTP is mocked — no real SMS is sent. Codes are logged in dev mode for testing.
-- OTP codes are stored in-memory and lost on restart.
-- FMCSA response parsing assumes the SAFER Web API response shape.
+- **FMCSA phone numbers** — The FMCSA SAFER API verifies carrier authority status (active/inactive) but does not return phone numbers. In production, the carrier's registered phone would come from the brokerage's internal carrier database. For this POC, a mock phone number (`+15555550123`) is returned for verified carriers so the OTP flow can be demonstrated end-to-end.
+- **OTP is mocked** — No real SMS is sent. Codes are generated and stored in-memory. In dev mode, codes are logged to the console for testing. In production, this would be replaced with a real SMS provider (Twilio, etc.).
+- **OTP codes are in-memory** — Stored in a Map and lost on server restart. A production system would use a persistent store (Redis, database).
+- **FMCSA response parsing** — Assumes the SAFER Web API response shape (`content.carrier.allowedToOperate`).
