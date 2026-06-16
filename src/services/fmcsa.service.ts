@@ -47,10 +47,10 @@ export async function verifyCarrier(mcNumber: string): Promise<FmcsaResult> {
     const isActive = carrier.allowedToOperate === 'Y';
     // FMCSA SAFER API does not return phone numbers.
     // In production, phone would come from a separate carrier database.
-    // For this POC, use a mock phone number so the OTP flow can be demonstrated.
+    // For this POC, use a demo phone number so the OTP flow can be demonstrated.
     const phone = carrier.phNumber
       ? `+1${String(carrier.phNumber).replace(/\D/g, '')}`
-      : '+15555550123';
+      : '+12085982102';
 
     if (!isActive) {
       return {

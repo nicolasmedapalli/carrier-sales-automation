@@ -14,7 +14,7 @@ const store = new Map<string, OtpEntry>();
 export function sendOtp(
   mcNumber: string,
   phone: string,
-): { sent: true; otp_session_id: string; expires_in_seconds: number } | { sent: false; reason: string } {
+): { sent: true; otp_session_id: string; expires_in_seconds: number; code: string; phone: string } | { sent: false; reason: string } {
   const sessionId = randomUUID();
   const code = String(randomInt(100000, 999999));
   const expiresAt = Date.now() + config.OTP_TTL_SECONDS * 1000;
@@ -29,6 +29,8 @@ export function sendOtp(
     sent: true,
     otp_session_id: sessionId,
     expires_in_seconds: config.OTP_TTL_SECONDS,
+    code,
+    phone,
   };
 }
 
