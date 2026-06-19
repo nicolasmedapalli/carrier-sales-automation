@@ -58,8 +58,8 @@ export async function queryLoads(
   pickupDate?: string,
 ): Promise<{ ok: true; loads: TmsLoadRecord[] } | { ok: false; reason: string; message: string }> {
   const fields: Record<string, string> = {
-    ORIG_CITY: origin.replace(/,\s*[A-Z]{2}$/i, '').trim(),
-    DEST_CITY: destination.replace(/,\s*[A-Z]{2}$/i, '').trim(),
+    ORIG_CITY: origin.replace(/,\s*.+$/, '').trim(),
+    DEST_CITY: destination.replace(/,\s*.+$/, '').trim(),
   };
   if (equipmentType) {
     fields['EQTYPE'] = equipmentType.toUpperCase().replace('DRY VAN', 'DRY_VAN');
