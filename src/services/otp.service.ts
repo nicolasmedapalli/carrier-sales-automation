@@ -35,17 +35,29 @@ export function sendOtp(
 }
 
 export function verifyOtp(
-  sessionId: string,
+  sessionIdOrMc: string,
   code: string,
 ): { valid: true } | { valid: false; reason: string } {
-  const entry = store.get(sessionId);
+  // Look up by session ID first, then fall back to MC number
+  let entry = store.get(sessionIdOrMc);
+  let foundKey = sessionIdOrMc;
+
+  if (!entry) {
+    for (const [key, val] of store.entries()) {
+      if (val.mcNumber === sessionIdOrMc) {
+        entry = val;
+        foundKey = key;
+        break;
+      }
+    }
+  }
 
   if (!entry) {
     return { valid: false, reason: 'invalid_session' };
   }
 
   if (Date.now() > entry.expiresAt) {
-    store.delete(sessionId);
+    store.delete(foundKey);
     return { valid: false, reason: 'expired' };
   }
 
@@ -53,6 +65,6 @@ export function verifyOtp(
     return { valid: false, reason: 'invalid_code' };
   }
 
-  store.delete(sessionId);
+  store.delete(foundKey);
   return { valid: true };
 }

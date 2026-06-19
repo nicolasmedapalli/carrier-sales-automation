@@ -19,6 +19,7 @@ export async function carrierRoutes(app: FastifyInstance): Promise<void> {
 
   app.post('/carrier/verify-otp', async (request) => {
     const body = verifyOtpSchema.parse(request.body);
-    return verifyOtp(body.otp_session_id, body.code);
+    const identifier = body.otp_session_id || body.mc_number!;
+    return verifyOtp(identifier, body.code);
   });
 }

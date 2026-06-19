@@ -10,6 +10,9 @@ export const sendOtpSchema = z.object({
 });
 
 export const verifyOtpSchema = z.object({
-  otp_session_id: z.string().min(1),
+  otp_session_id: z.string().optional(),
+  mc_number: z.string().optional(),
   code: z.string().min(1),
+}).refine(data => data.otp_session_id || data.mc_number, {
+  message: 'Either otp_session_id or mc_number is required',
 });
