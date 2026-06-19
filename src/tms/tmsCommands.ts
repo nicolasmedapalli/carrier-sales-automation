@@ -10,18 +10,18 @@ function isRetryable(code: string): boolean {
 function recordToLoad(record: Record<string, string>): TmsLoadRecord {
   return {
     load_id: record['LOAD_ID'] || '',
-    origin: record['ORIGIN'] || '',
-    destination: record['DESTINATION'] || '',
-    pickup_datetime: record['PICKUP_DATETIME'] || '',
-    delivery_datetime: record['DELIVERY_DATETIME'] || '',
-    equipment_type: record['EQUIPMENT_TYPE'] || '',
-    loadboard_rate: parseFloat(record['LOADBOARD_RATE'] || '0'),
-    max_rate: parseFloat(record['MAX_RATE'] || '0'),
+    origin: `${record['ORIG_CITY'] || ''}${record['ORIG_STATE'] ? ', ' + record['ORIG_STATE'] : ''}`.trim(),
+    destination: `${record['DEST_CITY'] || ''}${record['DEST_STATE'] ? ', ' + record['DEST_STATE'] : ''}`.trim(),
+    pickup_datetime: record['PICKUP_DT'] || '',
+    delivery_datetime: record['DELIVERY_DT'] || '',
+    equipment_type: record['EQTYPE'] || '',
+    loadboard_rate: parseFloat(record['RATE'] || '0'),
+    max_rate: parseFloat(record['MAX_BUY'] || '0'),
     weight: parseFloat(record['WEIGHT'] || '0'),
-    commodity_type: record['COMMODITY_TYPE'] || '',
-    num_of_pieces: parseInt(record['NUM_OF_PIECES'] || '0', 10),
+    commodity_type: record['COMMODITY'] || '',
+    num_of_pieces: parseInt(record['PIECES'] || '0', 10),
     miles: parseFloat(record['MILES'] || '0'),
-    dimensions: record['DIMENSIONS'] || '',
+    dimensions: record['DIMS'] || '',
     notes: record['NOTES'] || '',
   };
 }
@@ -58,11 +58,12 @@ export async function queryLoads(
   pickupDate?: string,
 ): Promise<{ ok: true; loads: TmsLoadRecord[] } | { ok: false; reason: string; message: string }> {
   const fields: Record<string, string> = {
-    ORIGIN: origin,
-    DESTINATION: destination,
-    EQUIPMENT_TYPE: equipmentType,
+    ORIG_CITY: origin.replace(/,\s*[A-Z]{2}$/i, '').trim(),
+    DEST_CITY: destination.replace(/,\s*[A-Z]{2}$/i, '').trim(),
   };
-  if (pickupDate) fields['PICKUP_DATE'] = pickupDate;
+  if (equipmentType) {
+    fields['EQTYPE'] = equipmentType.toUpperCase().replace('DRY VAN', 'DRY_VAN');
+  }
 
   const response = await withRetry(
     () => sendTmsRequest('LOAD_QUERY', fields),
