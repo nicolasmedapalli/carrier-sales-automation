@@ -100,8 +100,8 @@ export async function bookLoad(
 ): Promise<{ ok: true; booking: TmsBookingRecord } | { ok: false; reason: string; message: string }> {
   const response = await sendTmsRequest('LOAD_BOOK', {
     LOAD_ID: loadId,
-    MC_NUMBER: mcNumber,
-    RATE: String(rate),
+    MC_NUM: mcNumber,
+    AGREED_RATE: String(rate),
   });
 
   if (response.ok) {
